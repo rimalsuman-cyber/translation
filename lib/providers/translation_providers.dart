@@ -1,17 +1,30 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/config/api_config.dart';
 import '../models/translation_record.dart';
 import '../models/translation_response.dart';
 import '../database/translation_cache_service.dart';
 import '../repositories/cached_translation_repository.dart';
 import '../repositories/google_translation_repository.dart';
 import '../repositories/translation_repository.dart';
+import '../services/deepl_translation_service.dart';
 import '../services/google_translation_service.dart';
+import '../services/libre_translation_service.dart';
+import '../services/my_memory_translation_service.dart';
 import '../services/translation_service.dart';
 import 'translation_memory_providers.dart';
 
 final translationServiceProvider = Provider<TranslationService>((ref) {
-  return GoogleTranslationService();
+  if (ApiConfig.useGoogleTranslation) {
+    return GoogleTranslationService();
+  }
+  if (ApiConfig.useLibreTranslation) {
+    return LibreTranslationService();
+  }
+  if (ApiConfig.useDeepLTranslation) {
+    return DeepLTranslationService();
+  }
+  return MyMemoryTranslationService();
 });
 
 final translationRepositoryProvider = Provider<TranslationRepository>((ref) {
@@ -82,8 +95,9 @@ class TranslateViewModel extends StateNotifier<TranslateViewState> {
           id: DateTime.now().microsecondsSinceEpoch.toString(),
           sourceText: state.inputText,
           translatedText: response.translatedText,
-          sourceLanguageCode:
-              response.detectedLanguage?.languageCode ?? sourceLanguageCode ?? 'auto',
+          sourceLanguageCode: response.detectedLanguage?.languageCode ??
+              sourceLanguageCode ??
+              'auto',
           targetLanguageCode: targetLanguageCode,
           createdAt: DateTime.now(),
         ),
@@ -109,10 +123,9 @@ class TranslateViewModel extends StateNotifier<TranslateViewState> {
         id: DateTime.now().microsecondsSinceEpoch.toString(),
         sourceText: state.inputText,
         translatedText: state.translatedText,
-        sourceLanguageCode:
-            state.response?.detectedLanguage?.languageCode ??
-                sourceLanguageCode ??
-                'auto',
+        sourceLanguageCode: state.response?.detectedLanguage?.languageCode ??
+            sourceLanguageCode ??
+            'auto',
         targetLanguageCode: targetLanguageCode,
         createdAt: DateTime.now(),
         isFavorite: true,

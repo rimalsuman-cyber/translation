@@ -5,9 +5,9 @@
 PolyTranslate AI is a premium AI translation app for text, speech, and live conversation experiences across Android, iOS, Windows, macOS, and Web.
 
 The current implementation includes the Flutter foundation, premium UI,
-Google Cloud Translation integration, speech recognition, text-to-speech, OCR,
-conversation mode, local history/favorites, settings, caching, and optimization
-infrastructure.
+LibreTranslate-compatible free translation, optional Google Cloud Translation
+integration, speech recognition, text-to-speech, OCR, conversation mode, local
+history/favorites, settings, caching, and optimization infrastructure.
 
 ## Architecture
 
@@ -68,11 +68,18 @@ flutter pub get
 flutter run
 ```
 
-For Google Cloud Translation, pass the API key at build or run time instead of
-committing secrets:
+The default translation provider is LibreTranslate-compatible. Run without a
+key, or point to a self-hosted/free endpoint:
 
 ```bash
-flutter run --dart-define=GOOGLE_TRANSLATE_API_KEY=<your-google-cloud-key>
+flutter run --dart-define=LIBRE_TRANSLATE_BASE_URL=http://localhost:5000
+```
+
+For Google Cloud Translation, explicitly select the provider and pass the API
+key at build or run time instead of committing secrets:
+
+```bash
+flutter run --dart-define=TRANSLATION_PROVIDER=google --dart-define=GOOGLE_TRANSLATE_API_KEY=<your-google-cloud-key>
 ```
 
 Speech recognition uses the `speech_to_text` plugin. When platform folders are
@@ -115,7 +122,8 @@ and glass surfaces wrapped in repaint boundaries.
 Optimization standards:
 
 - Hive is initialized lazily on first persistence access to reduce startup work.
-- Translation requests pass through a local Hive cache before calling Google.
+- Translation requests pass through a local Hive cache before calling the active
+  translation provider.
 - Identical in-flight translation requests are de-duplicated.
 - Cached translations provide limited offline support for repeated requests.
 - API keys must be injected with `--dart-define`; never commit secrets or log

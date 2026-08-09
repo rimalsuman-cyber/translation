@@ -9,7 +9,8 @@ widgets, and core utilities as documented in `PROJECT.md`.
 
 ## Features
 
-- Google Cloud Translation API integration with automatic language detection.
+- Free MyMemory translation by default, with optional DeepL Free,
+  LibreTranslate-compatible, and Google Cloud Translation API support.
 - Paragraph translation with structured responses and retry handling.
 - Local Hive translation cache to reduce API calls and support repeated offline
   translations.
@@ -52,7 +53,27 @@ assets/
 
 ```bash
 flutter pub get
-flutter run --dart-define=GOOGLE_TRANSLATE_API_KEY=<your-google-cloud-key>
+flutter run
+```
+
+By default the app uses MyMemory for no-key testing. Public free services may
+be rate-limited and are not ideal for production. For a more reliable
+no-Google-billing setup, point the app at a self-hosted LibreTranslate server.
+
+```bash
+flutter run --dart-define=TRANSLATION_PROVIDER=libre --dart-define=LIBRE_TRANSLATE_BASE_URL=http://localhost:5000
+```
+
+To use Google later:
+
+```bash
+flutter run --dart-define=TRANSLATION_PROVIDER=google --dart-define=GOOGLE_TRANSLATE_API_KEY=<your-google-cloud-key>
+```
+
+To use DeepL Free:
+
+```bash
+flutter run --dart-define=TRANSLATION_PROVIDER=deepl --dart-define=DEEPL_API_KEY=<your-deepl-key>
 ```
 
 Flutter/Dart were not available in the current review environment, so analyzer

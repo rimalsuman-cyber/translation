@@ -45,7 +45,7 @@ class TranslationDatabaseService {
     };
     final fileName =
         'polytranslate_export_${DateTime.now().millisecondsSinceEpoch}.json';
-    final path = await FilePicker.platform.saveFile(
+    final path = await FilePicker.saveFile(
       dialogTitle: 'Export PolyTranslate history',
       fileName: fileName,
       type: FileType.custom,
@@ -58,7 +58,7 @@ class TranslationDatabaseService {
   }
 
   Future<int> importJson() async {
-    final result = await FilePicker.platform.pickFiles(
+    final result = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['json'],
       withData: true,
@@ -68,7 +68,10 @@ class TranslationDatabaseService {
       return 0;
     }
 
-    final bytes = file.bytes ?? await file.readAsBytes();
+    final bytes = file.bytes;
+    if (bytes == null) {
+      throw const FormatException('Unable to read the selected import file.');
+    }
     final contents = utf8.decode(bytes);
     final json = jsonDecode(contents) as Map<String, dynamic>;
     final recordsJson = json['records'] as List<dynamic>? ?? const [];

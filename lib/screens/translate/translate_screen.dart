@@ -49,7 +49,7 @@ class TranslateScreen extends ConsumerWidget {
 
     return AppScreenScaffold(
       title: 'Translate',
-      subtitle: 'Google Cloud Translation with automatic language detection',
+      subtitle: 'Free translation with optional Google Cloud support',
       child: LayoutBuilder(
         builder: (context, constraints) {
           final isWide = constraints.maxWidth >= 840;
@@ -60,6 +60,7 @@ class TranslateScreen extends ConsumerWidget {
             text: translateState.inputText,
             onChanged: translateViewModel.updateInput,
             onTranslate: () => translateViewModel.translate(
+              sourceLanguageCode: state.sourceLanguage.code,
               targetLanguageCode: state.targetLanguage.code,
             ),
             onClear: translateViewModel.clear,
@@ -175,7 +176,7 @@ class _TranslationPane extends StatefulWidget {
     this.speed = 0.5,
     this.pitch = 1,
     this.volume = 1,
-    this.autoPlay = true,
+    this.autoPlay = false,
     this.isSpeaking = false,
     this.isOfflineVoiceAvailable = false,
     this.onVoiceChanged,

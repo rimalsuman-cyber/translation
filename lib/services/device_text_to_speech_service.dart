@@ -64,9 +64,13 @@ class DeviceTextToSpeechService implements TextToSpeechService {
     }
 
     final result = await _tts.speak(text);
-    if (result != 1) {
+    if (!_isSuccessfulSpeakResult(result)) {
       throw const TranslationException('Unable to start text to speech.');
     }
+  }
+
+  bool _isSuccessfulSpeakResult(Object? result) {
+    return result == null || result == true || result == 1 || result == '1';
   }
 
   @override

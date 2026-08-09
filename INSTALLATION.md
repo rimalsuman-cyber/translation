@@ -6,7 +6,8 @@
 - Dart SDK bundled with Flutter
 - Android Studio or Xcode for mobile platform builds
 - Visual Studio with Desktop development workload for Windows builds
-- Google Cloud project with Cloud Translation API enabled
+- Optional DeepL API Free key
+- Optional Google Cloud project with Cloud Translation API enabled
 
 ## Setup
 
@@ -15,13 +16,33 @@ flutter pub get
 flutter create --platforms=android,ios,windows,macos,web .
 ```
 
-Run the app with a Google Translation key:
+Run the app with the default MyMemory provider:
 
 ```bash
-flutter run --dart-define=GOOGLE_TRANSLATE_API_KEY=<your-google-cloud-key>
+flutter run
 ```
 
-Do not commit API keys. Keep local keys in shell profiles, CI secrets, or secure
+Public free translation instances may be slow, unavailable, or rate-limited. For
+a more reliable free setup, run LibreTranslate yourself and point the app to it:
+
+```bash
+flutter run --dart-define=LIBRE_TRANSLATE_BASE_URL=http://localhost:5000
+```
+
+If you later choose Google Cloud Translation, select the Google provider and
+pass your key:
+
+```bash
+flutter run --dart-define=TRANSLATION_PROVIDER=google --dart-define=GOOGLE_TRANSLATE_API_KEY=<your-google-cloud-key>
+```
+
+To use DeepL Free, select the DeepL provider and pass your DeepL key:
+
+```bash
+flutter run --dart-define=TRANSLATION_PROVIDER=deepl --dart-define=DEEPL_API_KEY=<your-deepl-key>
+```
+
+Do not commit API keys. Keep keys in shell profiles, CI secrets, or secure
 platform-specific secret storage.
 
 ## Platform Permissions

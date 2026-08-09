@@ -127,7 +127,7 @@ class TextToSpeechViewState {
     this.speed = 0.5,
     this.pitch = 1,
     this.volume = 1,
-    this.autoPlay = true,
+    this.autoPlay = false,
     this.isSpeaking = false,
     this.isLoadingVoices = false,
     this.isOfflineVoiceAvailable = false,

@@ -2,19 +2,38 @@
 
 ## Build Inputs
 
-All release builds must receive the translation API key through `--dart-define`:
+The app defaults to MyMemory for no-key testing. For local web preview, use the
+provided local proxy:
 
 ```bash
-flutter build <target> --dart-define=GOOGLE_TRANSLATE_API_KEY=<secret>
+flutter build web --release --dart-define=MYMEMORY_BASE_URL=http://127.0.0.1:8080/api/mymemory
 ```
 
-Use CI secrets or local environment variables to inject the value. Never hardcode
-the key in Dart, native manifests, or generated files.
+To use DeepL Free:
+
+```bash
+flutter build <target> --dart-define=TRANSLATION_PROVIDER=deepl --dart-define=DEEPL_API_KEY=<secret>
+```
+
+To use a self-hosted LibreTranslate-compatible provider:
+
+```bash
+flutter build <target> --dart-define=TRANSLATION_PROVIDER=libre --dart-define=LIBRE_TRANSLATE_BASE_URL=<url>
+```
+
+To use Google Cloud Translation instead:
+
+```bash
+flutter build <target> --dart-define=TRANSLATION_PROVIDER=google --dart-define=GOOGLE_TRANSLATE_API_KEY=<secret>
+```
+
+Use CI secrets or local environment variables to inject secret values. Never
+hardcode keys in Dart, native manifests, or generated files.
 
 ## Web
 
 ```bash
-flutter build web --release --dart-define=GOOGLE_TRANSLATE_API_KEY=<secret>
+flutter build web --release --dart-define=TRANSLATION_PROVIDER=deepl --dart-define=DEEPL_API_KEY=<secret>
 ```
 
 Host the `build/web` output on a static host. Configure HTTPS and cache static
@@ -23,7 +42,7 @@ assets aggressively, but avoid exposing private keys in public repositories.
 ## Android
 
 ```bash
-flutter build appbundle --release --dart-define=GOOGLE_TRANSLATE_API_KEY=<secret>
+flutter build appbundle --release --dart-define=TRANSLATION_PROVIDER=deepl --dart-define=DEEPL_API_KEY=<secret>
 ```
 
 Before release, verify Android permissions, ML Kit packages, app signing,
@@ -32,7 +51,7 @@ Play Store privacy declarations, and microphone/camera data disclosures.
 ## iOS
 
 ```bash
-flutter build ipa --release --dart-define=GOOGLE_TRANSLATE_API_KEY=<secret>
+flutter build ipa --release --dart-define=TRANSLATION_PROVIDER=deepl --dart-define=DEEPL_API_KEY=<secret>
 ```
 
 Before App Store submission, verify Info.plist permission copy, speech
@@ -42,8 +61,8 @@ labels.
 ## Desktop
 
 ```bash
-flutter build windows --release --dart-define=GOOGLE_TRANSLATE_API_KEY=<secret>
-flutter build macos --release --dart-define=GOOGLE_TRANSLATE_API_KEY=<secret>
+flutter build windows --release --dart-define=TRANSLATION_PROVIDER=deepl --dart-define=DEEPL_API_KEY=<secret>
+flutter build macos --release --dart-define=TRANSLATION_PROVIDER=deepl --dart-define=DEEPL_API_KEY=<secret>
 ```
 
 Verify speech, TTS, file picker, and local Hive storage paths on each desktop
